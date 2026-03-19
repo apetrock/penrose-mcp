@@ -1,0 +1,67 @@
+canvas {
+  width = 800
+  height = 700
+}
+
+forall Point p {
+  shape p.icon = Circle {
+    r: 5
+    fillColor: rgba(0, 0, 0, 1)
+  }
+  shape p.text = Equation {
+    string: p.label
+    fontSize: "20px"
+    center: (p.icon.center[0] + 15, p.icon.center[1] + 15)
+  }
+  layer p.text above p.icon
+}
+
+forall Segment s
+where s := MkSegment(p, q)
+with Point p; Point q {
+  shape s.line = Line {
+    start: p.icon.center
+    end: q.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0, 0, 0, 1)
+  }
+  layer s.line below p.icon
+  layer s.line below q.icon
+}
+
+forall Triangle t
+where t := MkTriangle(p, q, r)
+with Point p; Point q; Point r {
+  shape t.side1 = Line {
+    start: p.icon.center
+    end: q.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0, 0, 0, 1)
+  }
+  shape t.side2 = Line {
+    start: q.icon.center
+    end: r.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0, 0, 0, 1)
+  }
+  shape t.side3 = Line {
+    start: r.icon.center
+    end: p.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0, 0, 0, 1)
+  }
+  shape t.fill = Polygon {
+    points: [p.icon.center, q.icon.center, r.icon.center]
+    fillColor: rgba(0.8, 0.9, 1.0, 0.3)
+    strokeWidth: 0
+  }
+  layer t.fill below t.side1
+}
+
+forall Circle c {
+  shape c.icon = Circle {
+    strokeWidth: 2
+    strokeColor: rgba(0, 0, 0, 1)
+    fillColor: rgba(0, 0, 0, 0)
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "set-theory",
+  "description": "Set theory domain with types for sets and predicates for subset, disjoint, and intersecting relationships. Use for Venn diagrams, set containment trees, and set relationship visualizations.",
+  "domain": "set-theory.domain",
+  "styles": {
+    "venn": {
+      "file": "venn.style",
+      "description": "Classic Venn diagram with overlapping circles. Best for showing subset, disjoint, and intersection relationships."
+    },
+    "tree": {
+      "file": "tree.style",
+      "description": "Tree layout showing containment hierarchy. Best for visualizing nested subset relationships."
+    }
+  },
+  "examples": [
+    "examples/subset.substance",
+    "examples/disjoint.substance"
+  ],
+  "tags": {
+    "techniques": ["constraints", "containment-checks", "autolabel", "forall-matching"],
+    "domains": ["set-theory", "logic", "mathematics"],
+    "adjacent_domains": ["probability", "databases", "type-theory", "category-theory"],
+    "visual_patterns": ["containment", "overlap", "labeled-regions", "color-coding", "circles"],
+    "complexity": "beginner",
+    "use_cases": ["Venn diagrams", "set relationships", "subset hierarchies", "disjoint sets"],
+    "key_constraints": ["contains", "disjoint", "overlapping"]
+  }
+}

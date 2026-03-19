@@ -1,0 +1,48 @@
+{
+  "name": "penrose-mcp",
+  "version": "0.1.0",
+  "description": "Penrose diagram generator exposed as a CLI tool and MCP server",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "penrose-render": "./dist/cli/penrose-render.js",
+    "penrose-mcp": "./dist/mcp/server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev:cli": "tsx src/cli/penrose-render.ts",
+    "dev:mcp": "tsx src/mcp/server.ts",
+    "test": "tsx test/e2e.test.ts",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@penrose/core": "^3.3.0",
+    "commander": "^12.1.0",
+    "jsdom": "^28.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.0",
+    "@types/node": "^20.14.0",
+    "rimraf": "^5.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/penrose-mcp"
+  },
+  "keywords": [
+    "penrose",
+    "diagrams",
+    "mcp",
+    "model-context-protocol",
+    "svg",
+    "mathematical-diagrams",
+    "constraint-based"
+  ]
+}

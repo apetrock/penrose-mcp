@@ -1,0 +1,49 @@
+canvas {
+  width = 800
+  height = 700
+}
+
+forall Node n {
+  shape n.icon = Circle {
+    r: 25
+    fillColor: rgba(0.3, 0.5, 0.9, 1.0)
+    strokeColor: rgba(0.1, 0.2, 0.5, 1.0)
+    strokeWidth: 2
+  }
+  shape n.text = Equation {
+    string: n.label
+    fontSize: "20px"
+    center: n.icon.center
+    fillColor: rgba(1, 1, 1, 1)
+  }
+  layer n.text above n.icon
+}
+
+forall Node a; Node b
+where Adjacent(a, b) {
+  shape edge = Line {
+    start: a.icon.center
+    end: b.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0.3, 0.3, 0.3, 1.0)
+    endArrowhead: "straight"
+  }
+  ensure disjoint(a.icon, b.icon, 20)
+  layer edge below a.icon
+  layer edge below b.icon
+}
+
+forall Edge e
+where e := MkEdge(a, b)
+with Node a; Node b {
+  shape e.line = Line {
+    start: a.icon.center
+    end: b.icon.center
+    strokeWidth: 2
+    strokeColor: rgba(0.3, 0.3, 0.3, 1.0)
+    endArrowhead: "straight"
+  }
+  ensure disjoint(a.icon, b.icon, 20)
+  layer e.line below a.icon
+  layer e.line below b.icon
+}

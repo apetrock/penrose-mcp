@@ -1,0 +1,23 @@
+{
+  "name": "euclidean-geometry",
+  "description": "Euclidean geometry domain with points, segments, rays, lines, angles, triangles, and circles. Supports midpoints, bisectors, perpendicular bisectors, and collinearity. Use for geometric constructions, proofs, and illustrations.",
+  "domain": "geometry.domain",
+  "styles": {
+    "geometry": {
+      "file": "geometry.style",
+      "description": "Classic geometry diagram with labeled points, line segments, and shaded triangles."
+    }
+  },
+  "examples": [
+    "examples/triangle.substance"
+  ],
+  "tags": {
+    "techniques": ["constraints", "constructors", "autolabel", "layering", "forall-matching"],
+    "domains": ["euclidean-geometry", "mathematics", "education"],
+    "adjacent_domains": ["computational-geometry", "CAD", "architecture", "surveying", "trigonometry"],
+    "visual_patterns": ["points", "line-segments", "triangles", "circles", "labeled-points", "shaded-regions"],
+    "complexity": "intermediate",
+    "use_cases": ["geometric proofs", "triangle constructions", "bisectors", "circle theorems", "angle diagrams"],
+    "key_constraints": ["collinear", "perpendicular", "equal", "onCanvas"]
+  }
+}

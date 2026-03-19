@@ -1,0 +1,6 @@
+Point A, B, C
+Triangle t := MkTriangle(A, B, C)
+Segment ab := MkSegment(A, B)
+Point m := Midpoint(ab)
+
+AutoLabel All

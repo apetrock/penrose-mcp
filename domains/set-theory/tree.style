@@ -1,0 +1,35 @@
+canvas {
+  width = 800
+  height = 700
+}
+
+forall Set x {
+  shape x.icon = Circle {
+    r: 20
+    fillColor: rgba(0.2, 0.4, 0.8, 1.0)
+  }
+  shape x.text = Equation {
+    string: x.label
+    fontSize: "18px"
+    center: x.icon.center
+  }
+  layer x.text above x.icon
+}
+
+forall Set x; Set y
+where Subset(x, y) {
+  shape edge = Line {
+    start: x.icon.center
+    end: y.icon.center
+    strokeWidth: 2
+  }
+  ensure norm(x.icon.center[1] - y.icon.center[1]) > 80
+  ensure x.icon.center[1] < y.icon.center[1]
+  layer edge below x.icon
+  layer edge below y.icon
+}
+
+forall Set x; Set y
+where Disjoint(x, y) {
+  ensure disjoint(x.icon, y.icon, 20)
+}

@@ -1,0 +1,11 @@
+type VectorSpace
+type Vector
+type Scalar
+
+predicate In(Vector v, VectorSpace V)
+predicate Orthogonal(Vector u, Vector v)
+predicate EqualLength(Vector u, Vector v)
+predicate Unit(Vector v)
+
+function addV(Vector u, Vector v) -> Vector
+function scaleV(Scalar c, Vector v) -> Vector

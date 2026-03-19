@@ -1,0 +1,27 @@
+{
+  "name": "graphs",
+  "description": "Graph theory domain with nodes and edges. Supports adjacency relationships and explicit edge construction. Use for directed graphs, undirected graphs, network diagrams, and dependency visualizations.",
+  "domain": "graphs.domain",
+  "styles": {
+    "directed": {
+      "file": "directed.style",
+      "description": "Directed graph with arrow-headed edges between circular nodes."
+    },
+    "undirected": {
+      "file": "undirected.style",
+      "description": "Undirected graph with plain edges between circular nodes."
+    }
+  },
+  "examples": [
+    "examples/simple.substance"
+  ],
+  "tags": {
+    "techniques": ["constraints", "constructors", "autolabel", "forall-matching", "arrows"],
+    "domains": ["graph-theory", "computer-science", "mathematics"],
+    "adjacent_domains": ["network-analysis", "dependency-management", "state-machines", "circuit-design", "social-networks"],
+    "visual_patterns": ["nodes", "edges", "arrows", "labeled-nodes", "force-directed"],
+    "complexity": "beginner",
+    "use_cases": ["directed graphs", "undirected graphs", "network diagrams", "dependency trees", "flow diagrams"],
+    "key_constraints": ["disjoint", "onCanvas"]
+  }
+}

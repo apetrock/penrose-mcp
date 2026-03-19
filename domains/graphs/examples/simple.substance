@@ -1,0 +1,9 @@
+Node A, B, C, D
+
+Adjacent(A, B)
+Adjacent(B, C)
+Adjacent(C, D)
+Adjacent(D, A)
+Adjacent(A, C)
+
+AutoLabel All

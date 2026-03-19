@@ -1,0 +1,7 @@
+Set A, B, C
+
+Disjoint(A, B)
+Disjoint(B, C)
+Disjoint(A, C)
+
+AutoLabel All

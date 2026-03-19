@@ -1,0 +1,21 @@
+type Point
+type Segment
+type Ray
+type Line
+type Angle
+type Triangle
+type Circle
+
+constructor MkSegment(Point p, Point q) -> Segment
+constructor MkAngle(Point p, Point q, Point r) -> Angle
+constructor MkTriangle(Point p, Point q, Point r) -> Triangle
+
+function Midpoint(Segment s) -> Point
+function Bisector(Angle a) -> Ray
+function PerpendicularBisector(Segment s) -> Ray
+function Circumcenter(Triangle t) -> Point
+
+predicate On(Point p, Line l)
+predicate On(Point p, Segment s)
+predicate Between(Point p, Point a, Point b)
+predicate Collinear(Point p, Point q, Point r)

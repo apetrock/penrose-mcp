@@ -1,0 +1,6 @@
+type Node
+type Edge
+
+constructor MkEdge(Node source, Node target) -> Edge
+
+predicate Adjacent(Node a, Node b)

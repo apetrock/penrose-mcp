@@ -1,0 +1,10 @@
+VectorSpace V
+Vector u, v, w
+In(u, V)
+In(v, V)
+In(w, V)
+Orthogonal(u, v)
+EqualLength(u, v)
+w := addV(u, v)
+
+AutoLabel All

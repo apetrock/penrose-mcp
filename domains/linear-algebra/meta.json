@@ -1,0 +1,23 @@
+{
+  "name": "linear-algebra",
+  "description": "Linear algebra domain with vector spaces, vectors, and scalars. Supports orthogonality, equal length, unit vectors, addition, and scaling. Use for vector diagrams, basis visualizations, and linear transformation illustrations.",
+  "domain": "linear-algebra.domain",
+  "styles": {
+    "vectors": {
+      "file": "vectors.style",
+      "description": "Vectors drawn as arrows from origin on a coordinate plane with axes."
+    }
+  },
+  "examples": [
+    "examples/orthogonal.substance"
+  ],
+  "tags": {
+    "techniques": ["constraints", "arrows", "coordinate-axes", "forall-matching"],
+    "domains": ["linear-algebra", "mathematics", "physics"],
+    "adjacent_domains": ["signal-processing", "machine-learning", "computer-graphics", "robotics", "quantum-computing"],
+    "visual_patterns": ["arrows", "origin-centered", "coordinate-plane", "labeled-vectors", "color-coding"],
+    "complexity": "beginner",
+    "use_cases": ["vector addition", "orthogonal bases", "unit vectors", "linear transformations", "basis visualization"],
+    "key_constraints": ["equal", "perpendicular", "onCanvas"]
+  }
+}

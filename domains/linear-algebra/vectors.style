@@ -1,0 +1,65 @@
+canvas {
+  width = 800
+  height = 700
+}
+
+global {
+  scalar originX = 0
+  scalar originY = 0
+}
+
+forall VectorSpace V {
+  shape V.background = Rectangle {
+    center: (0, 0)
+    width: 600
+    height: 600
+    fillColor: rgba(0.95, 0.95, 0.95, 1.0)
+    strokeColor: rgba(0.5, 0.5, 0.5, 1.0)
+    strokeWidth: 1
+  }
+
+  shape V.xAxis = Line {
+    start: (-280, 0)
+    end: (280, 0)
+    strokeColor: rgba(0.7, 0.7, 0.7, 1.0)
+    strokeWidth: 1
+  }
+
+  shape V.yAxis = Line {
+    start: (0, -280)
+    end: (0, 280)
+    strokeColor: rgba(0.7, 0.7, 0.7, 1.0)
+    strokeWidth: 1
+  }
+}
+
+forall Vector v
+where In(v, V)
+with VectorSpace V {
+  vec2 v.endPt = (?, ?)
+  shape v.arrow = Line {
+    start: (0, 0)
+    end: v.endPt
+    strokeWidth: 3
+    endArrowhead: "straight"
+  }
+  shape v.text = Equation {
+    string: v.label
+    center: (v.endPt[0] + 15, v.endPt[1] + 15)
+    fontSize: "24px"
+  }
+  ensure norm(v.endPt) > 50
+  ensure norm(v.endPt) < 250
+  layer v.arrow above V.background
+  layer v.text above v.arrow
+}
+
+forall Vector u; Vector v
+where Orthogonal(u, v) {
+  ensure dot(u.endPt, v.endPt) == 0
+}
+
+forall Vector u; Vector v
+where EqualLength(u, v) {
+  ensure norm(u.endPt) == norm(v.endPt)
+}
