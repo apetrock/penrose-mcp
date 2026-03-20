@@ -1,9 +1,12 @@
 import { z } from "zod";
+import { writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { DomainRegistry } from "../../core/registry.js";
 import { renderDiagram } from "../../core/renderer.js";
 import { RenderCache } from "../../core/render-cache.js";
 import { centerSvgToCroppedViewBox } from "../../core/svg-viewbox.js";
+import { generateHints } from "../../core/diagnostic-hints.js";
 
 export const renderDiagramSchema = {
   domainName: z
@@ -35,12 +38,18 @@ export const renderDiagramSchema = {
     .describe(
       "If true, rewrites SVG root viewBox from Penrose croppedViewBox metadata so the rendered content appears centered in viewers.",
     ),
+  outputPath: z
+    .string()
+    .optional()
+    .describe(
+      "If provided, writes the SVG to this file path and returns only diagnostics (not the SVG text). Keeps responses small.",
+    ),
 };
 
 export function registerRenderDiagram(server: McpServer, registry: DomainRegistry, cache?: RenderCache) {
   server.tool(
     "render_diagram",
-    "Compile and render a Penrose diagram to SVG. Provide either a domainName+styleName (for bundled domains) or inlineDomain+inlineStyle (for custom definitions), plus a substance program describing the objects and relationships to visualize.",
+    "Compile and render a Penrose diagram to SVG. Provide either a domainName+styleName (for bundled domains) or inlineDomain+inlineStyle (for custom definitions), plus a substance program. Before writing a custom style, use search_examples to review 2-3 similar diagrams and study their constraint patterns. Use validate_program to catch errors before rendering.",
     renderDiagramSchema,
     async (args) => {
       let domainText: string;
@@ -93,6 +102,18 @@ export function registerRenderDiagram(server: McpServer, registry: DomainRegistr
             const centeredCached = args.centerViewport
               ? centerSvgToCroppedViewBox(cached).svg
               : cached;
+
+            if (args.outputPath) {
+              const outPath = resolve(args.outputPath);
+              await writeFile(outPath, centeredCached, "utf-8");
+              return {
+                content: [{
+                  type: "text" as const,
+                  text: `SVG written to ${outPath} (from cache)\nVariation seed: ${variation}`,
+                }],
+              };
+            }
+
             return {
               content: [
                 { type: "text" as const, text: centeredCached },
@@ -152,9 +173,28 @@ export function registerRenderDiagram(server: McpServer, registry: DomainRegistr
             diagSummary += `  - ${w}\n`;
           }
         }
+        const hints = generateHints(d);
+        if (hints.length > 0) {
+          diagSummary += `\n**Hints:**\n`;
+          for (const hint of hints) {
+            const icon = hint.severity === "warning" ? "!" : hint.severity === "suggestion" ? ">" : "-";
+            diagSummary += `  ${icon} [${hint.severity}] ${hint.message}\n`;
+          }
+        }
         diagSummary += `\nVariation seed: ${result.variation}\nTo get a different layout, change the variation parameter.`;
         if (args.centerViewport) {
           diagSummary += `\nCentered viewport: ${centered.changed ? "yes" : "no (no croppedViewBox found)"}`;
+        }
+
+        if (args.outputPath) {
+          const outPath = resolve(args.outputPath);
+          await writeFile(outPath, svgOut, "utf-8");
+          return {
+            content: [{
+              type: "text" as const,
+              text: `SVG written to ${outPath}\n${diagSummary}`,
+            }],
+          };
         }
 
         return {

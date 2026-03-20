@@ -13,7 +13,16 @@
     }
   },
   "examples": [
-    "examples/simple.substance"
+    {
+      "file": "examples/simple.substance",
+      "description": "4-node graph with 5 edges forming a cycle with a diagonal. Shows basic Adjacent predicate usage.",
+      "recommendedStyle": "directed",
+      "tags": {
+        "techniques": ["constraints", "autolabel"],
+        "visual_patterns": ["nodes", "edges", "arrows"],
+        "complexity": "beginner"
+      }
+    }
   ],
   "tags": {
     "techniques": ["constraints", "constructors", "autolabel", "forall-matching", "arrows"],

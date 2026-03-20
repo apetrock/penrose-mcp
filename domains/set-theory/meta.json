@@ -13,8 +13,26 @@
     }
   },
   "examples": [
-    "examples/subset.substance",
-    "examples/disjoint.substance"
+    {
+      "file": "examples/subset.substance",
+      "description": "Nested subset hierarchy with 7 sets showing containment. Demonstrates multi-level Subset relationships with Disjoint siblings.",
+      "recommendedStyle": "venn",
+      "tags": {
+        "techniques": ["containment-checks", "nested-forall"],
+        "visual_patterns": ["containment", "overlap"],
+        "complexity": "intermediate"
+      }
+    },
+    {
+      "file": "examples/disjoint.substance",
+      "description": "Three mutually disjoint sets. Simplest example of non-overlapping set relationships.",
+      "recommendedStyle": "venn",
+      "tags": {
+        "techniques": ["constraints"],
+        "visual_patterns": ["separation"],
+        "complexity": "beginner"
+      }
+    }
   ],
   "tags": {
     "techniques": ["constraints", "containment-checks", "autolabel", "forall-matching"],

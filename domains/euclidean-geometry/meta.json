@@ -9,7 +9,16 @@
     }
   },
   "examples": [
-    "examples/triangle.substance"
+    {
+      "file": "examples/triangle.substance",
+      "description": "Triangle with a midpoint on one side. Demonstrates MkTriangle and MkSegment constructors with Midpoint.",
+      "recommendedStyle": "geometry",
+      "tags": {
+        "techniques": ["constructors", "autolabel"],
+        "visual_patterns": ["triangles", "points", "line-segments"],
+        "complexity": "beginner"
+      }
+    }
   ],
   "tags": {
     "techniques": ["constraints", "constructors", "autolabel", "layering", "forall-matching"],

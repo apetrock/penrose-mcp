@@ -20,21 +20,25 @@ const USAGE_GUIDE = `# Penrose Diagram Generator -- Usage Guide
 This MCP server generates mathematical and structural diagrams using the Penrose engine.
 Penrose uses three languages: Domain (types), Style (visuals), and Substance (instances).
 
-## Workflow
-1. Call \`list_domains\` to see available diagram domains
-2. Call \`get_domain_info\` with a domain name to see its types, predicates, styles, and examples
-3. Call \`render_diagram\` with the domain name, style name, and a substance program
+## Recommended Workflow
+1. **Search examples first**: Call \`search_examples\` with keywords or tags to find 2-3 similar diagrams
+2. **Study the patterns**: Read the returned substance programs to learn how constraints and predicates are used
+3. **Get domain details**: Call \`get_domain_info\` to see full domain/style source code and available types
+4. **Reference shapes and functions**: Use \`describe_shape\` and \`list_functions\` for specific property and constraint details
+5. **Validate before rendering**: Call \`validate_program\` to catch syntax and type errors cheaply
+6. **Render and iterate**: Call \`render_diagram\`, read the diagnostics and hints, and adjust
 
 ## Writing Substance Programs
-Substance programs declare typed objects and relationships. The syntax is straightforward:
+Substance programs declare typed objects and relationships:
 - Declare objects: \`Set A, B, C\` or \`Node x, y\`
 - State relationships: \`Subset(B, A)\` or \`Adjacent(x, y)\`
 - Use \`AutoLabel All\` to auto-label objects with their variable names
 - Lines are newline-separated
 
 ## Tips
+- Always look at existing examples before writing custom styles — they encode tested constraint patterns
 - Change the \`variation\` parameter to get different layout arrangements
-- Start with an example substance from get_domain_info, then modify it
+- Read diagnostic hints after rendering — they explain what high-energy constraints mean and how to fix them
 - For custom diagram types, provide inlineDomain and inlineStyle instead of using bundled domains
 `;
 

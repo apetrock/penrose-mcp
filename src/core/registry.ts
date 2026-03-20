@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { DomainMeta, DomainInfo, DomainTags, StyleInfo } from "./types.js";
+import type { DomainMeta, DomainInfo, DomainTags, StyleInfo, ExampleMeta } from "./types.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const DEFAULT_DOMAINS_DIR = resolve(__dirname, "../../domains");
@@ -13,6 +13,11 @@ export class DomainRegistry {
   constructor(domainsDir?: string) {
     this.domainsDir = domainsDir ?? DEFAULT_DOMAINS_DIR;
     this.scan();
+  }
+
+  private normalizeExample(ex: string | ExampleMeta): ExampleMeta {
+    if (typeof ex === "string") return { file: ex };
+    return ex;
   }
 
   private scan(): void {
@@ -57,10 +62,16 @@ export class DomainRegistry {
       };
     }
 
-    const examples = meta.examples.map((exPath) => ({
-      file: exPath,
-      content: readFileSync(join(domainDir, exPath), "utf-8"),
-    }));
+    const examples = meta.examples.map((ex) => {
+      const normalized = this.normalizeExample(ex);
+      return {
+        file: normalized.file,
+        content: readFileSync(join(domainDir, normalized.file), "utf-8"),
+        description: normalized.description,
+        tags: normalized.tags,
+        recommendedStyle: normalized.recommendedStyle,
+      };
+    });
 
     return {
       name: meta.name,
@@ -122,12 +133,13 @@ export class DomainRegistry {
         });
       }
 
-      for (const exPath of meta.examples) {
+      for (const ex of meta.examples) {
+        const normalized = this.normalizeExample(ex);
         resources.push({
-          uri: `penrose://domains/${name}/${exPath}`,
-          name: `${name} example: ${exPath}`,
+          uri: `penrose://domains/${name}/${normalized.file}`,
+          name: `${name} example: ${normalized.file}`,
           mimeType: "text/plain",
-          description: `Example substance program for ${name}`,
+          description: normalized.description ?? `Example substance program for ${name}`,
         });
       }
     }
@@ -137,70 +149,100 @@ export class DomainRegistry {
 
   /**
    * Search examples by tags and/or free-text query.
+   * Returns per-example results (not per-domain) with substance content.
    */
   searchExamples(
     query?: string,
     tags?: string[],
     category?: keyof DomainTags,
   ): Array<{
-    name: string;
+    domainName: string;
+    domainDescription: string;
+    file: string;
     description: string;
     tags: DomainTags;
+    recommendedStyle?: string;
     styles: string[];
+    substanceContent: string;
     score: number;
   }> {
     const results: Array<{
-      name: string;
+      domainName: string;
+      domainDescription: string;
+      file: string;
       description: string;
       tags: DomainTags;
+      recommendedStyle?: string;
       styles: string[];
+      substanceContent: string;
       score: number;
     }> = [];
 
     for (const [name, meta] of this.domains) {
       const domainTags = meta.tags ?? {};
-      let score = 0;
+      const domainDir = join(this.domainsDir, name);
 
-      if (tags && tags.length > 0) {
-        const allTagValues = this.flattenTags(domainTags);
-        const hits = tags.filter((t) =>
-          allTagValues.some((v) => v.toLowerCase().includes(t.toLowerCase())),
-        );
-        if (hits.length === 0) continue;
-        score += hits.length * 10;
-      }
+      for (const ex of meta.examples) {
+        const normalized = this.normalizeExample(ex);
+        const exTags = normalized.tags ?? domainTags;
+        let score = 0;
 
-      if (category && domainTags[category]) {
-        score += 5;
-      }
+        const effectiveTags = { ...domainTags, ...normalized.tags };
 
-      if (query) {
-        const lower = query.toLowerCase();
-        const allText = [
-          meta.name,
-          meta.description,
-          ...this.flattenTags(domainTags),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (allText.includes(lower)) {
-          score += 5;
-        } else if (!tags || tags.length === 0) {
-          continue;
+        if (tags && tags.length > 0) {
+          const allTagValues = this.flattenTags(effectiveTags);
+          const hits = tags.filter((t) =>
+            allTagValues.some((v) => v.toLowerCase().includes(t.toLowerCase())),
+          );
+          if (hits.length === 0) continue;
+          score += hits.length * 10;
         }
-      }
 
-      if (!query && (!tags || tags.length === 0)) {
-        score = 1;
-      }
+        if (category && effectiveTags[category]) {
+          score += 5;
+        }
 
-      results.push({
-        name,
-        description: meta.description,
-        tags: domainTags,
-        styles: Object.keys(meta.styles),
-        score,
-      });
+        if (query) {
+          const lower = query.toLowerCase();
+          const allText = [
+            meta.name,
+            meta.description,
+            normalized.description ?? "",
+            normalized.file,
+            ...this.flattenTags(effectiveTags),
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (allText.includes(lower)) {
+            score += 5;
+          } else if (!tags || tags.length === 0) {
+            continue;
+          }
+        }
+
+        if (!query && (!tags || tags.length === 0)) {
+          score = 1;
+        }
+
+        let substanceContent = "";
+        try {
+          substanceContent = readFileSync(join(domainDir, normalized.file), "utf-8");
+        } catch {
+          // skip unreadable examples
+        }
+
+        results.push({
+          domainName: name,
+          domainDescription: meta.description,
+          file: normalized.file,
+          description: normalized.description ?? meta.description,
+          tags: effectiveTags,
+          recommendedStyle: normalized.recommendedStyle,
+          styles: Object.keys(meta.styles),
+          substanceContent,
+          score,
+        });
+      }
     }
 
     return results.sort((a, b) => b.score - a.score);

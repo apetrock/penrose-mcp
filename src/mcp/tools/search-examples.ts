@@ -41,7 +41,7 @@ export function registerSearchExamples(
 ) {
   server.tool(
     "search_examples",
-    "Search the example library by tags, free-text query, or both. Set list_tags=true to discover all available tags first. Use this to find relevant examples before building a diagram.",
+    "Search the example library by tags, free-text query, or both. Returns matching examples with their full substance programs. Review multiple results to learn constraint patterns before writing your own. Start here when building a new diagram. Set list_tags=true to discover all available tags first.",
     searchExamplesSchema,
     async (args) => {
       if (args.list_tags) {
@@ -86,9 +86,14 @@ export function registerSearchExamples(
 
       let text = `# Search Results (${results.length} examples)\n\n`;
       for (const r of results) {
-        text += `## ${r.name}\n`;
+        text += `## ${r.domainName} — ${r.file}\n`;
         text += `${r.description}\n`;
-        text += `**Styles**: ${r.styles.join(", ")}\n`;
+        text += `**Domain**: ${r.domainName}\n`;
+        text += `**Styles**: ${r.styles.join(", ")}`;
+        if (r.recommendedStyle) {
+          text += ` (recommended: ${r.recommendedStyle})`;
+        }
+        text += "\n";
         if (Object.keys(r.tags).length > 0) {
           text += `**Tags**: `;
           const tagParts: string[] = [];
@@ -101,7 +106,10 @@ export function registerSearchExamples(
           }
           text += tagParts.join(" | ") + "\n";
         }
-        text += `\nUse \`get_domain_info("${r.name}")\` to see full domain/style/substance content.\n\n---\n\n`;
+        if (r.substanceContent) {
+          text += `\n### Substance Program\n\`\`\`\n${r.substanceContent}\`\`\`\n`;
+        }
+        text += `\nUse \`get_domain_info("${r.domainName}")\` to see full domain definition and style source code.\n\n---\n\n`;
       }
 
       return {

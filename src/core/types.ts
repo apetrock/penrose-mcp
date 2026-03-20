@@ -13,13 +13,26 @@ export interface DomainTags {
   key_constraints?: string[];
 }
 
+export interface ExampleMeta {
+  file: string;
+  description?: string;
+  tags?: DomainTags;
+  recommendedStyle?: string;
+}
+
 export interface DomainMeta {
   name: string;
   description: string;
   domain: string;
   styles: Record<string, StyleInfo>;
-  examples: string[];
+  examples: (string | ExampleMeta)[];
   tags?: DomainTags;
+}
+
+export interface DiagnosticHint {
+  severity: "info" | "suggestion" | "warning";
+  message: string;
+  relatedConstraints: string[];
 }
 
 export interface DiagramRequest {
@@ -62,5 +75,8 @@ export interface DomainInfo {
   examples: Array<{
     file: string;
     content: string;
+    description?: string;
+    tags?: DomainTags;
+    recommendedStyle?: string;
   }>;
 }

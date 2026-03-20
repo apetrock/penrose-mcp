@@ -9,7 +9,16 @@
     }
   },
   "examples": [
-    "examples/orthogonal.substance"
+    {
+      "file": "examples/orthogonal.substance",
+      "description": "Two orthogonal equal-length vectors with their sum. Demonstrates Orthogonal, EqualLength, and addV constructor.",
+      "recommendedStyle": "vectors",
+      "tags": {
+        "techniques": ["constraints", "constructors"],
+        "visual_patterns": ["arrows", "origin-centered"],
+        "complexity": "beginner"
+      }
+    }
   ],
   "tags": {
     "techniques": ["constraints", "arrows", "coordinate-axes", "forall-matching"],

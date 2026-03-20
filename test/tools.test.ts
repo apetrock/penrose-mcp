@@ -47,6 +47,8 @@ async function testRegistryTags() {
 
   const results = registry.searchExamples(undefined, ["constraints"]);
   assert(results.length > 0, `Tag search for 'constraints' found ${results.length} results`);
+  assert(results[0].domainName !== undefined, "Results have domainName field");
+  assert(results[0].substanceContent !== undefined, "Results include substance content");
 
   const textResults = registry.searchExamples("graph");
   assert(textResults.length > 0, `Text search for 'graph' found ${textResults.length} results`);
@@ -55,7 +57,7 @@ async function testRegistryTags() {
   assert(emptyResults.length === 0, "Search for nonexistent tag returns empty");
 
   const allResults = registry.searchExamples();
-  assert(allResults.length >= 4, `Empty search returns all ${allResults.length} domains`);
+  assert(allResults.length >= 5, `Empty search returns all ${allResults.length} examples (expected 5+)`);
 }
 
 // ---- Render Diagnostics Tests ----

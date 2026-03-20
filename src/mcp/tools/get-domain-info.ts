@@ -5,7 +5,7 @@ import { DomainRegistry } from "../../core/registry.js";
 export function registerGetDomainInfo(server: McpServer, registry: DomainRegistry) {
   server.tool(
     "get_domain_info",
-    "Get detailed information about a specific domain including its type definitions, available styles, and example substance programs. Use this to understand what types and predicates are available before writing a substance program.",
+    "Get detailed information about a specific domain including its type definitions, available styles with full source code, and example substance programs. Returns full source code for domain, styles, and examples — use this to study constraint patterns in working styles.",
     {
       domainName: z.string().describe("The domain name (e.g. 'set-theory', 'graphs', 'linear-algebra', 'euclidean-geometry')"),
     },
@@ -33,7 +33,14 @@ export function registerGetDomainInfo(server: McpServer, registry: DomainRegistr
       }
 
       for (const example of info.examples) {
-        sections.push(`## Example: ${example.file}\n\n\`\`\`\n${example.content}\`\`\``);
+        let exHeader = `## Example: ${example.file}`;
+        if (example.description) {
+          exHeader += `\n\n${example.description}`;
+        }
+        if (example.recommendedStyle) {
+          exHeader += `\n**Recommended style**: ${example.recommendedStyle}`;
+        }
+        sections.push(`${exHeader}\n\n\`\`\`\n${example.content}\`\`\``);
       }
 
       return {
